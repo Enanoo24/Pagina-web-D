@@ -9,6 +9,7 @@
     />
     <title>Darlinzon | Portafolio</title>
     <link rel="stylesheet" href="style.css" />
+    <!-- Fuente Redaction 50 (Google Fonts) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -16,13 +17,16 @@
       rel="stylesheet"
     />
     <script src="script.js" defer></script>
+    <!-- SweetAlert2: alertas del formulario -->
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   </head>
   <body>
+    <!-- ENCABEZADO: nombre, menú de navegación y foto -->
     <header>
       <div id="texto_header">
         <h1>Darlinzon</h1>
         <p>Aprendiz de desarrollo de software &middot; SENA CTMA</p>
+        <!-- Menú: cada enlace salta a una sección por su id -->
         <nav id="menu-nav">
           <ul>
             <li><a href="#presentacion">Presentación</a></li>
@@ -32,7 +36,8 @@
             <li><a href="#contacto">Contacto</a></li>
           </ul>
         </nav>
-      </div>      
+      </div>
+      <!-- Botón hamburguesa (solo móvil), lo controla script.js -->
       <button
         id="menu-toggle"
         class="menu-toggle"
@@ -49,9 +54,9 @@
     </header>
 
     <main>
+      <!-- SECCIÓN: Presentación (texto + tarjeta de intereses) -->
       <section id="presentacion">
         <div id="prese">
-          
           <h2>Presentación</h2>
           <p>
             Hola, soy <strong>Darlinzon</strong>, aprendiz del
@@ -65,6 +70,7 @@
           </p>
         </div>
 
+        <!-- Tarjeta de intereses -->
         <div id="art">
           <article>
             <h3>Mis intereses</h3>
@@ -78,9 +84,11 @@
         </div>
       </section>
 
+      <!-- SECCIÓN: Habilidades (3 columnas: títulos arriba, listas abajo) -->
       <section id="habilidades">
         <h2>Habilidades</h2>
-        
+
+        <!-- Títulos de las columnas -->
         <div class="titulos">
           <h3> 👩‍💻 Tecnologías que manejo</h3>
           <h3> ⚒️ Herramientas</h3>
@@ -88,6 +96,7 @@
         </div>
 
         <div class="hab_for">
+          <!-- Columna 1: tecnologías -->
           <div>
             <ul>
               <li><strong>HTML5:</strong> estructura y etiquetas semánticas</li>
@@ -96,16 +105,18 @@
               <li>
                 <strong>Bases de datos:</strong> diseño de esquemas y consultas SQL
               </li>
-            </ul>  
-          </div>          
+            </ul>
+          </div>
+          <!-- Columna 2: lo que estoy aprendiendo (lista numerada) -->
           <div>
             <ol>
               <li>Lógica de programación avanzada</li>
               <li>Pruebas de software</li>
               <li>Scrum y trabajo en equipo</li>
               <li>Levantamiento de requisitos e historias de usuario</li>
-            </ol>  
+            </ol>
           </div>
+          <!-- Columna 3: herramientas -->
           <div>
             <ul>
               <li>Editor de código (VS Code)</li>
@@ -114,12 +125,13 @@
             </ul>
           </div>
         </div>
-
       </section>
 
+      <!-- SECCIÓN: Proyectos (una tarjeta por proyecto) -->
       <section id="proyectos">
         <h2>Proyectos</h2>
         <div class="proye_for">
+          <!-- Proyecto 1 -->
           <article>
             <h3>Huellitas</h3>
             <img
@@ -134,7 +146,8 @@
               SQL y diagramas entidad-relación. Proyecto desarrollado en el SENA.
             </p>
           </article>
-  
+
+          <!-- Proyecto 2 -->
           <article>
             <h3>Feria de Ciencia y Tecnología</h3>
             <img
@@ -148,7 +161,8 @@
               construido con HTML, CSS y JavaScript con secciones interactivas.
             </p>
           </article>
-  
+
+          <!-- Proyecto 3 -->
           <article>
             <h3>Santellanos</h3>
             <img
@@ -165,9 +179,12 @@
         </div>
       </section>
 
+      <!-- SECCIÓN: Información del proyecto (formulario + tabla) -->
       <section id="Informacion-proyecto">
+        <!-- Formulario: script.js lo valida y agrega los datos a la tabla -->
         <article id="formulario-proyecto">
           <form action="">
+            <!-- Campos de texto -->
             <label for="nombre"
               ><span>Nombre: </span
               ><input type="text" placeholder="eje. Darlinzon" id="nombre"
@@ -180,12 +197,14 @@
               ><span>Email: </span
               ><input type="text" placeholder="eje. eje@gmail.com" id="email"
             /></label>
+            <!-- Lista de nivel (la primera opción es solo el placeholder) -->
             <select name="curso" id="nivel">
               <option value="" disabled selected>Nivel</option>
               <option value="practicante">Practicante</option>
               <option value="tecnico">Tecnico</option>
               <option value="tecnologo">Tecnologo</option>
             </select>
+            <!-- Idioma: radios con el mismo name, solo se elige uno -->
             <label for="español"
               ><input type="radio" id="español" name="idiomas"/>Español</label
             >
@@ -195,6 +214,7 @@
             <label for="aleman"
               ><input type="radio" id="aleman" name="idiomas"/>Aleman</label
             >
+            <!-- Aceptar términos -->
             <label for="terminos"
               ><input
                 type="checkbox"
@@ -206,6 +226,7 @@
           </form>
         </article>
         <br />
+        <!-- Tabla de registros (las filas nuevas se agregan en #tabla) -->
         <article id="Tabla-informacion">
           <table>
             <thead>
@@ -227,6 +248,7 @@
       </section>
     </main>
 
+    <!-- ASIDE: enlaces de interés (abren en pestaña nueva) -->
     <aside>
       <h2> ✏️ Enlaces de interés</h2>
       <ul>
@@ -259,6 +281,7 @@
       <p>Aprendiz con ganas de crecer en el mundo del software.</p>
     </aside>
 
+    <!-- FOOTER: contacto -->
     <footer id="contacto">
       <h2>Contacto</h2>
       <p>
