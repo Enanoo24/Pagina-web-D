@@ -1,21 +1,22 @@
 /* =====================================
-   VARIABLES
+   VARIABLES (paleta de colores)
 ===================================== */
 
 :root {
-  --fondo: #0b1120;
-  --fondointer: #22d3ee;
-  --borde: #06b6d4;
-  --fondosec: #131c31;
-  --txtpri: #e5e7eb;
-  --txtsec: #94a3b8;
-  --sub: #60a5fa;
+  --fondo: #0b1120;      /* fondo general */
+  --fondointer: #22d3ee; /* cian: títulos, botones, footer */
+  --borde: #06b6d4;      /* cian oscuro: negritas, bordes */
+  --fondosec: #131c31;   /* tarjetas y secciones */
+  --txtpri: #e5e7eb;     /* texto principal */
+  --txtsec: #94a3b8;     /* texto secundario */
+  --sub: #60a5fa;        /* enlaces y subtítulos */
 }
 
 /* =====================================
    ESTILOS GENERALES
 ===================================== */
 
+/* El padding y el borde cuentan dentro del ancho */
 * {
   box-sizing: border-box;
 }
@@ -26,10 +27,12 @@ body {
   font-family: "arial";
 }
 
+/* Scroll suave al saltar a una sección */
 html {
   scroll-behavior: smooth;
 }
 
+/* Imágenes nunca más anchas que su contenedor */
 img {
   max-width: 100%;
   height: auto;
@@ -40,6 +43,7 @@ main {
   font-family: "Montserrat";
 }
 
+/* Colores del texto dentro de main */
 main strong {
   color: var(--borde);
 }
@@ -64,6 +68,7 @@ main li {
   color: var(--txtpri);
 }
 
+/* Color de las viñetas */
 main li::marker {
   color: var(--fondointer);
 }
@@ -71,14 +76,13 @@ main li::marker {
 /* =====================================
    ENCABEZADO
 ===================================== */
+/* Header en flex: texto a la izquierda, foto a la derecha */
 header {
   background-color: var(--fondosec);
   width: 100%;
   padding: 20px 35px;
   border-bottom: 2px solid var(--sub);
   font-family: "Redaction 50", serif;
-
-  /* 👇 aquí está el flex */
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -87,7 +91,7 @@ header {
   position: relative;
 }
 
-/* BOTON HAMBURGUESA (oculto en escritorio) */
+/* BOTON HAMBURGUESA (oculto en escritorio, se muestra en móvil) */
 
 .menu-toggle {
   display: none;
@@ -106,6 +110,7 @@ header {
   z-index: 10;
 }
 
+/* Las 3 rayitas del botón */
 .menu-toggle span {
   display: block;
   width: 100%;
@@ -115,6 +120,7 @@ header {
   transition: transform 0.3s ease, opacity 0.3s ease;
 }
 
+/* Botón abierto: las rayitas forman una X */
 .menu-toggle.activo span:nth-child(1) {
   transform: translateY(10.5px) rotate(45deg);
 }
@@ -127,23 +133,26 @@ header {
   transform: translateY(-10.5px) rotate(-45deg);
 }
 
+/* Bloque de texto del header */
 #texto_header {
-  flex: 1 1 400px; 
-  min-width: 0;      
+  flex: 1 1 400px;
+  min-width: 0;
 }
 
+/* Foto de perfil redonda con brillo y animación flotante */
 #foto_header {
   width: 160px;
   height: 160px;
   object-fit: cover;
-  border-radius: 50%;        
+  border-radius: 50%;
   border: 3px solid var(--fondointer);
   box-shadow: 0 0 18px rgba(34, 211, 238, 0.45);
-  flex-shrink: 0;              
+  flex-shrink: 0;
   transition: transform 0.4s ease, box-shadow 0.4s ease;
   animation: imagenro 2.5s ease-in-out infinite;
 }
 
+/* Animación: la foto sube y baja */
 @keyframes imagenro{
     0% {
         transform: translateY(0);
@@ -156,12 +165,14 @@ header {
     }
 }
 
+/* Hover de la foto: crece y se inclina */
 #foto_header:hover {
   transform: scale(1.05) rotate(-2deg);
   box-shadow: 0 0 26px rgba(34, 156, 238, 0.7);
 }
 
 
+/* Nombre (h1) con animación de color */
 header h1 {
   font-size: 38px;
   font-weight: 800;
@@ -173,6 +184,7 @@ header h1 {
   animation: cambiocolor 3s linear infinite;
 }
 
+/* Animación: cian -> verde -> azul -> cian */
 @keyframes cambiocolor {
   0% {
     color: var(--fondointer);
@@ -188,6 +200,7 @@ header h1 {
   }
 }
 
+/* Subtítulo del header */
 header p {
   color: var(--txtsec);
   font-size: 16px;
@@ -195,6 +208,7 @@ header p {
   margin-bottom: 20px;
 }
 
+/* Menú de navegación en fila */
 header ul {
   display: flex;
   flex-direction: row;
@@ -208,6 +222,7 @@ header ul li {
   list-style: none;
 }
 
+/* Enlaces del menú como botones inclinados */
 header ul li a {
   display: block;
   text-decoration: none;
@@ -221,6 +236,7 @@ header ul li a {
   transform: rotate(2deg);
 }
 
+/* Hover del menú: cambia de color, crece y se inclina al otro lado */
 header ul li a:hover {
   background-color: #4f9bf8;
   color: black;
@@ -232,6 +248,7 @@ header ul li a:hover {
    SECCIONES GENERALES
 ===================================== */
 
+/* Estilo base de todas las secciones (tarjeta con borde superior) */
 section {
   background-color: var(--fondosec);
   border-top: 2px solid var(--sub);
@@ -245,6 +262,7 @@ section {
    PRESENTACION
 ===================================== */
 
+/* Dos columnas: texto y tarjeta de intereses */
 #presentacion {
   display: flex;
   justify-content: space-between;
@@ -261,6 +279,7 @@ section {
   flex: 1;
 }
 
+/* Tarjeta "Mis intereses" */
 #presentacion article {
   background-color: var(--fondo);
   margin-top: 0.5rem;
@@ -280,6 +299,7 @@ section {
     transition: 0.8s;
 }
 
+/* Hover: la tarjeta crece */
 #art:hover {
   scale: calc(1.05);
   cursor: pointer;
@@ -289,26 +309,27 @@ section {
    HABILIDADES
 ===================================== */
 
+/* Grid de 3 columnas */
 #habilidades {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 1rem;
 }
 
-/* TITULO PRINCIPAL */
+/* TITULO PRINCIPAL: ocupa las 3 columnas */
 
 #habilidades h2 {
   grid-column: 1 / -1;
 }
 
-/* DISTRIBUCION DE CONTENEDORES */
+/* DISTRIBUCION DE CONTENEDORES: sus hijos pasan directo al grid */
 
 .titulos,
 .hab_for {
   display: contents;
 }
 
-/* ENCABEZADOS */
+/* ENCABEZADOS de cada columna */
 
 .titulos h3 {
   color: var(--txtpri);
@@ -329,7 +350,7 @@ section {
   padding-left: 35px;
 }
 
-/* PRIMERA COLUMNA */
+/* PRIMERA COLUMNA (título en fila 2, lista en fila 3) */
 
 .titulos h3:nth-child(1) {
   grid-column: 1;
@@ -369,6 +390,7 @@ section {
    PROYECTOS
 ===================================== */
 
+/* Grid de 3 tarjetas */
 .proye_for {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -376,6 +398,7 @@ section {
   justify-items: center;
 }
 
+/* Tarjeta de proyecto */
 .proye_for article {
   width: 100%;
   border: 1px solid #1f2a44;
@@ -394,6 +417,7 @@ section {
   width: 60%;
 }
 
+/* Hover: la tarjeta cambia de fondo y se redondea más */
 .proye_for article:hover {
   border: 2px solid var(--fondo);
   border: none;
@@ -405,6 +429,7 @@ section {
    INFORMACION DEL PROYECTO
 ===================================== */
 
+/* Dos columnas: formulario y tabla */
 #Informacion-proyecto {
   display: grid;
   grid-template-columns: 1fr 1.3fr;
@@ -418,7 +443,7 @@ section {
   display: none;
 }
 
-/* FORMULARIO */
+/* FORMULARIO: tarjeta contenedora */
 
 #formulario-proyecto {
   background-color: var(--fondo);
@@ -427,6 +452,7 @@ section {
   border: 1px solid #1f2a44;
 }
 
+/* Campos uno debajo de otro */
 #formulario-proyecto form {
   display: flex;
   flex-direction: column;
@@ -443,7 +469,7 @@ section {
   color: var(--borde);
 }
 
-/* CAMPOS DE TEXTO */
+/* CAMPOS DE TEXTO: etiqueta y campo en la misma línea */
 
 #formulario-proyecto label[for="nombre"],
 #formulario-proyecto label[for="proyecto"],
@@ -465,6 +491,7 @@ section {
   width: 60%;
 }
 
+/* Apariencia de todos los inputs */
 #formulario-proyecto form input {
   background-color: var(--fondosec);
   border: 1px solid #1f2a44;
@@ -472,6 +499,7 @@ section {
   color: var(--txtpri);
 }
 
+/* Borde cian al escribir */
 #formulario-proyecto form input:focus {
   border: 1px solid var(--fondointer);
 }
@@ -492,14 +520,14 @@ section {
   color: var(--txtpri);
 }
 
-/* IDIOMAS Y TERMINOS */
+/* IDIOMAS Y TERMINOS: color de la marca de selección */
 
 #formulario-proyecto form input[type="radio"],
 #formulario-proyecto form input[type="checkbox"] {
   accent-color: var(--fondointer);
 }
 
-/* BOTON */
+/* BOTON ENVIAR */
 
 #formulario-proyecto form button {
   padding: 12px;
@@ -521,6 +549,7 @@ section {
    TABLA
 ===================================== */
 
+/* Tarjeta contenedora de la tabla */
 #Tabla-informacion {
   background-color: var(--fondo);
   padding: 1.5rem;
@@ -535,6 +564,7 @@ section {
   background-color: var(--fondosec);
 }
 
+/* Encabezado cian */
 #Tabla-informacion thead {
   background-color: var(--fondointer);
 }
@@ -545,6 +575,7 @@ section {
   color: var(--fondo);
 }
 
+/* Celdas con línea entre filas */
 #Tabla-informacion td {
   padding: 12px;
   color: var(--txtpri);
@@ -591,6 +622,7 @@ aside li::marker {
   color: var(--fondointer);
 }
 
+/* Enlaces azules sin subrayado */
 aside li a {
   color: var(--sub);
   text-decoration: none;
@@ -624,6 +656,7 @@ footer a {
   text-decoration: none;
 }
 
+/* Copyright: más pequeño y gris */
 footer p:last-child {
   color: var(--txtsec);
   font-size: 14px;
@@ -635,6 +668,7 @@ footer p:last-child {
 ===================================== */
 
 @media (max-width: 768px) {
+  /* Se muestra el botón hamburguesa */
   .menu-toggle {
     display: flex;
   }
@@ -659,10 +693,12 @@ footer p:last-child {
     display: none;
   }
 
+  /* se abre cuando script.js agrega la clase "abierto" */
   header nav.abierto {
     display: block;
   }
 
+  /* Enlaces en columna */
   header ul {
     flex-direction: column;
     gap: 8px;
@@ -684,7 +720,7 @@ footer p:last-child {
 ===================================== */
 
 @media (max-width: 900px) {
-  /* PRESENTACION */
+  /* PRESENTACION: columnas apiladas */
 
   #presentacion {
     flex-direction: column;
@@ -698,7 +734,7 @@ footer p:last-child {
     width: 100%;
   }
 
-  /* HABILIDADES */
+  /* HABILIDADES: 2 columnas, la tercera baja a las filas 4 y 5 */
 
   #habilidades {
     grid-template-columns: repeat(2, 1fr);
@@ -714,13 +750,13 @@ footer p:last-child {
     grid-row: 5;
   }
 
-  /* PROYECTOS */
+  /* PROYECTOS: 2 columnas */
 
   .proye_for {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  /* INFORMACION */
+  /* INFORMACION: una columna */
 
   #Informacion-proyecto {
     grid-template-columns: 1fr;
@@ -777,7 +813,7 @@ footer p:last-child {
     width: 100%;
   }
 
-  /* HABILIDADES */
+  /* HABILIDADES: una columna, "order" intercala título y lista */
 
   #habilidades {
     grid-template-columns: 1fr;
@@ -818,7 +854,7 @@ footer p:last-child {
     margin-top: 10px;
   }
 
-  /* PROYECTOS */
+  /* PROYECTOS: una columna */
 
   .proye_for {
     grid-template-columns: 1fr;
@@ -853,6 +889,7 @@ footer p:last-child {
     padding: 0;
   }
 
+  /* Etiqueta encima del campo */
   #formulario-proyecto label[for="nombre"],
   #formulario-proyecto label[for="proyecto"],
   #formulario-proyecto label[for="email"] {
@@ -865,7 +902,7 @@ footer p:last-child {
     width: 100%;
   }
 
-  /* TABLA */
+  /* TABLA: scroll horizontal si no cabe */
 
   #Tabla-informacion {
     overflow-x: auto;
