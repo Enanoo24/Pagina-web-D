@@ -1,0 +1,8 @@
+#22D3EE --- Cabezera, titulos, botones, fotter
+#06B6D4 --- hover, bordes
+#0B1120 --- fondo, general
+#131C31 --- tarjeta,secciones
+#1F2A44 --- lineas sutiles
+#E5E7EB --- texto principal
+#94A3B8 --- texto secundario
+#60A5FA --- link y subitutlos
